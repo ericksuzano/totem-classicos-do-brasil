@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#040b2a">
+  <title>Clássicos do Brasil</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/background.css">
+  <link rel="stylesheet" href="css/decade-selection.css">
+</head>
+<body>
+  <!-- Camada de fundo decorativa (não interativa) -->
+  <div class="stage-bg" aria-hidden="true">
+    <div class="stage-bg__glow stage-bg__glow--a"></div>
+    <div class="stage-bg__glow stage-bg__glow--b"></div>
+    <div class="stage-bg__glow stage-bg__glow--c"></div>
+
+    <svg class="stage-bg__ribbons" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="rib-blue" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#1f5bff" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#2f7bff"/>
+          <stop offset=".7" stop-color="#5fd0ff"/>
+          <stop offset="1" stop-color="#1f5bff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="rib-orange" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ff7a1a" stop-opacity="0"/>
+          <stop offset=".4" stop-color="#ff7a1a"/>
+          <stop offset=".75" stop-color="#ffc83d"/>
+          <stop offset="1" stop-color="#ffc83d" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g class="stage-bg__ribbons-soft">
+        <path d="M-50 330 C 220 180, 420 470, 640 300 S 950 160, 1050 250" stroke="url(#rib-blue)"/>
+        <path d="M-50 760 C 180 640, 420 900, 660 720 S 920 600, 1050 700" stroke="url(#rib-orange)"/>
+      </g>
+      <g class="stage-bg__ribbons-line">
+        <path d="M-50 330 C 220 180, 420 470, 640 300 S 950 160, 1050 250" stroke="url(#rib-blue)"/>
+        <path d="M-50 360 C 240 220, 430 500, 650 340 S 960 210, 1050 300" stroke="url(#rib-blue)" class="is-faint"/>
+        <path d="M-50 760 C 180 640, 420 900, 660 720 S 920 600, 1050 700" stroke="url(#rib-orange)"/>
+      </g>
+      <g class="stage-bg__ribbons-pulse">
+        <path pathLength="1" d="M-50 330 C 220 180, 420 470, 640 300 S 950 160, 1050 250"/>
+        <path pathLength="1" d="M-50 760 C 180 640, 420 900, 660 720 S 920 600, 1050 700" class="is-warm"/>
+      </g>
+    </svg>
+
+    <div class="stage-bg__floor"></div>
+    <div class="stage-bg__vignette"></div>
+  </div>
+
+  <!-- Raiz da aplicação: as telas são montadas aqui -->
+  <main id="app" class="app"></main>
+
+  <!-- Scripts clássicos (sem módulos) para funcionar também via file:// no totem -->
+  <script src="js/config/decades.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/ui/equalizer.js"></script>
+  <script src="js/ui/soundwave.js"></script>
+  <script src="js/screens/decade-selection.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

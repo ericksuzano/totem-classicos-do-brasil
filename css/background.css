@@ -1,0 +1,137 @@
+/* =========================================================
+   Fundo do palco: profundidade, luzes, fitas neon e piso
+   Tudo decorativo, com animações leves (transform/opacity).
+   ========================================================= */
+
+.stage-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 50% 0%, #0d2a9c 0%, rgba(13, 42, 156, 0) 60%),
+    radial-gradient(90% 60% at 50% 105%, #0a1f78 0%, rgba(10, 31, 120, 0) 70%),
+    linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 45%, var(--navy-950) 100%);
+}
+
+/* Luzes difusas que respiram lentamente */
+.stage-bg__glow {
+  position: absolute;
+  border-radius: 50%;
+  opacity: .55;
+  will-change: transform;
+}
+
+.stage-bg__glow--a {
+  width: 90vmax; height: 90vmax;
+  left: -45vmax; top: -30vmax;
+  background: radial-gradient(circle, rgba(47, 123, 255, .55) 0%, rgba(47, 123, 255, 0) 60%);
+  animation: glow-drift-a 22s ease-in-out infinite alternate;
+}
+
+.stage-bg__glow--b {
+  width: 70vmax; height: 70vmax;
+  right: -35vmax; top: 30%;
+  background: radial-gradient(circle, rgba(255, 107, 16, .32) 0%, rgba(255, 107, 16, 0) 60%);
+  animation: glow-drift-b 26s ease-in-out infinite alternate;
+}
+
+.stage-bg__glow--c {
+  width: 80vmax; height: 50vmax;
+  left: 10%; bottom: -30vmax;
+  background: radial-gradient(ellipse, rgba(111, 214, 255, .30) 0%, rgba(111, 214, 255, 0) 60%);
+  animation: glow-drift-a 30s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes glow-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(6vw, 4vh, 0) scale(1.08); }
+}
+
+@keyframes glow-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to   { transform: translate3d(-8vw, -6vh, 0) scale(.95); }
+}
+
+/* Fitas neon curvas */
+.stage-bg__ribbons {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stage-bg__ribbons path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+
+.stage-bg__ribbons-soft {
+  filter: blur(max(14px, 1.2vmin));
+  opacity: .55;
+}
+.stage-bg__ribbons-soft path { stroke-width: max(26px, 2.4vmin); }
+
+.stage-bg__ribbons-line path { stroke-width: max(2px, .19vmin); opacity: .9; }
+.stage-bg__ribbons-line path.is-faint { stroke-width: max(1px, .1vmin); opacity: .45; }
+
+/* Pulso de luz viajando pelas fitas */
+.stage-bg__ribbons-pulse path {
+  stroke: #e9f6ff;
+  stroke-width: max(3px, .28vmin);
+  stroke-dasharray: .06 .94;
+  stroke-dashoffset: 1;
+  animation: ribbon-pulse 7s linear infinite;
+  opacity: .9;
+}
+
+.stage-bg__ribbons-pulse path.is-warm {
+  stroke: #fff1c2;
+  animation-duration: 9s;
+  animation-delay: -3s;
+  animation-direction: reverse;
+}
+
+@keyframes ribbon-pulse {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Piso em perspectiva (grade luminosa) */
+.stage-bg__floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 26%;
+  transform-origin: 50% 100%;
+  transform: perspective(40vh) rotateX(58deg);
+  background-image:
+    linear-gradient(rgba(61, 123, 255, .55) max(2px, .18vmin), transparent max(2px, .18vmin)),
+    linear-gradient(90deg, rgba(61, 123, 255, .45) max(2px, .18vmin), transparent max(2px, .18vmin));
+  background-size: 6vh 6vh;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, .6) 40%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, .6) 40%, transparent 100%);
+  opacity: .5;
+  animation: floor-move 6s linear infinite;
+}
+
+@keyframes floor-move {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 0 6vh, 0 0; }
+}
+
+.stage-bg__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(130% 100% at 50% 45%, transparent 55%, rgba(1, 4, 20, .75) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-bg__glow,
+  .stage-bg__floor,
+  .stage-bg__ribbons-pulse path {
+    animation: none;
+  }
+}
